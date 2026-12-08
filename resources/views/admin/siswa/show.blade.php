@@ -1,96 +1,128 @@
 @extends('layouts.admin')
 
-@section('title', 'Detail Siswa')
+@section('title', 'Aktivitas Siswa')
 
 @section('content')
-    <div class="mb-6 flex items-center gap-4">
-        <a href="{{ route('admin.siswa.index') }}" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-600 hover:text-[#6C5DD3]">
-            <i class="fa-solid fa-arrow-left"></i>
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <a href="{{ route('admin.siswa.index') }}" class="text-xs font-semibold text-gray-500 hover:text-gray-800">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Data Siswa
+            </a>
+            <h2 class="text-xl font-bold text-gray-900 mt-1">Aktivitas Siswa</h2>
+            <p class="text-sm text-gray-500 mt-1">Riwayat peminjaman dan tunggakan denda siswa.</p>
+        </div>
+        <a href="{{ route('admin.siswa.index', ['edit' => $siswa->id]) }}"
+           class="inline-flex items-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 text-sm font-semibold px-4 py-2.5 rounded-xl">
+            <i class="fa-solid fa-pen"></i> Ubah Data
         </a>
-        <h2 class="text-2xl font-bold text-gray-800">Profil & Aktivitas Siswa</h2>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        <!-- Kartu Profil Siswa -->
-        <div class="lg:col-span-1">
-            <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 text-center">
-                <div class="w-24 h-24 bg-[#FFB319] rounded-full flex items-center justify-center text-white font-bold text-4xl mx-auto mb-4 shadow-lg">
-                    {{ substr($siswa->name, 0, 1) }}
-                </div>
-                <h3 class="text-xl font-bold text-gray-800">{{ $siswa->name }}</h3>
-                <p class="text-gray-500 text-sm mb-4">{{ $siswa->email }}</p>
-
-                <div class="bg-gray-50 p-4 rounded-xl text-left text-sm space-y-3">
-                    <div class="flex justify-between border-b border-gray-200 pb-2">
-                        <span class="text-gray-500">NIS</span>
-                        <span class="font-semibold text-gray-800">{{ $siswa->nis ?? '-' }}</span>
-                    </div>
-                    <div class="flex justify-between border-b border-gray-200 pb-2">
-                        <span class="text-gray-500">Kelas</span>
-                        <span class="font-semibold text-gray-800">{{ $siswa->kelas ?? '-' }}</span>
-                    </div>
-                    <div class="flex justify-between border-b border-gray-200 pb-2">
-                        <span class="text-gray-500">No. HP</span>
-                        <span class="font-semibold text-gray-800">{{ $siswa->no_hp ?? '-' }}</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-gray-500">Alamat</span>
-                        <span class="font-semibold text-gray-800 text-right">{{ $siswa->alamat ?? '-' }}</span>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <aside class="lg:col-span-1">
+            <div class="table-shell p-5">
+                <div class="flex items-center gap-3 pb-4 border-b border-gray-100">
+                    <span class="w-11 h-11 rounded-full bg-gray-100 text-gray-600 grid place-items-center text-base font-semibold shrink-0">
+                        {{ substr($siswa->name, 0, 1) }}
+                    </span>
+                    <div class="min-w-0">
+                        <h3 class="font-semibold text-gray-900 truncate">{{ $siswa->name }}</h3>
+                        <p class="text-xs text-gray-500 truncate">{{ $siswa->email }}</p>
                     </div>
                 </div>
 
-                <!-- Total Denda -->
-                <div class="mt-4 bg-red-50 p-4 rounded-xl border border-red-100">
-                    <p class="text-sm text-red-500 font-medium mb-1">Total Tunggakan Denda</p>
-                    <p class="text-2xl font-bold text-red-600">Rp {{ number_format($totalDenda, 0, ',', '.') }}</p>
+                <dl class="text-sm divide-y divide-gray-50">
+                    <div class="flex justify-between gap-3 py-2.5">
+                        <dt class="text-gray-500">NIS</dt>
+                        <dd class="font-medium text-gray-800 text-right">{{ $siswa->nis ?? '-' }}</dd>
+                    </div>
+                    <div class="flex justify-between gap-3 py-2.5">
+                        <dt class="text-gray-500">Kelas</dt>
+                        <dd class="font-medium text-gray-800 text-right">{{ $siswa->kelas ?? '-' }}</dd>
+                    </div>
+                    <div class="flex justify-between gap-3 py-2.5">
+                        <dt class="text-gray-500">No. HP</dt>
+                        <dd class="font-medium text-gray-800 text-right">{{ $siswa->no_hp ?? '-' }}</dd>
+                    </div>
+                    <div class="flex justify-between gap-3 py-2.5">
+                        <dt class="text-gray-500">Alamat</dt>
+                        <dd class="font-medium text-gray-800 text-right">{{ $siswa->alamat ?? '-' }}</dd>
+                    </div>
+                </dl>
+
+                <div class="mt-4 pt-4 border-t border-gray-100 flex items-end justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Tunggakan denda</p>
+                        <p class="text-xl font-bold mt-1 {{ $totalDenda > 0 ? 'text-red-600' : 'text-gray-800' }}">
+                            Rp {{ number_format($totalDenda, 0, ',', '.') }}
+                        </p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Termasuk denda berjalan</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Pinjaman berjalan</p>
+                        <p class="text-xl font-bold text-gray-800 mt-1">{{ $pinjamanBerjalan }}</p>
+                    </div>
                 </div>
             </div>
-        </div>
+        </aside>
 
-        <!-- Tabel Riwayat Peminjaman -->
-        <div class="lg:col-span-2">
-            <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 h-full">
-                <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">Riwayat Peminjaman</h3>
-                
-                <div class="overflow-y-auto max-h-[500px]">
-                    <table class="w-full text-left border-collapse">
-                        <thead class="bg-gray-50">
+        <section class="lg:col-span-2">
+            <div class="table-shell">
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
                             <tr>
-                                <th class="p-3 text-sm font-semibold text-gray-600">Buku</th>
-                                <th class="p-3 text-sm font-semibold text-gray-600">Tgl Pinjam</th>
-                                <th class="p-3 text-sm font-semibold text-gray-600">Status</th>
-                                <th class="p-3 text-sm font-semibold text-gray-600">Denda</th>
+                                <th class="cell-no">No</th>
+                                <th>Buku</th>
+                                <th>Tgl Pinjam</th>
+                                <th>Jatuh Tempo</th>
+                                <th>Status</th>
+                                <th>Denda</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($peminjamans as $p)
-                            <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
-                                <td class="p-3">
-                                    <div class="font-medium text-gray-800">{{ $p->buku->judul }}</div>
-                                    <div class="text-xs text-gray-500">{{ $p->kode_peminjaman }}</div>
-                                </td>
-                                <td class="p-3 text-sm text-gray-600">{{ $p->tanggal_pinjam->format('d/m/Y') }}</td>
-                                <td class="p-3">
-                                    @if($p->status == 'menunggu_diambil')
-                                        <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs font-bold">Tunggu</span>
-                                    @elseif($p->status == 'dipinjam')
-                                        <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold">Dipinjam</span>
-                                    @else
-                                        <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">Selesai</span>
-                                    @endif
-                                </td>
-                                <td class="p-3 text-sm font-semibold {{ $p->denda > 0 ? 'text-red-600' : 'text-gray-400' }}">
-                                    {{ $p->denda > 0 ? 'Rp ' . number_format($p->denda, 0, ',', '.') : '-' }}
-                                </td>
-                            </tr>
+                                @php
+                                    $lewatTempo = $p->hariTerlambat() > 0 && ! in_array($p->status, ['dikembalikan', 'dibatalkan'], true);
+                                    $status = match (true) {
+                                        $p->status === 'menunggu_diambil' => ['Menunggu diambil', 'status-amber'],
+                                        $p->status === 'dikembalikan' => ['Dikembalikan', 'status-green'],
+                                        $p->status === 'terlambat', $lewatTempo && $p->status === 'dipinjam' => ['Terlambat', 'status-red'],
+                                        $p->status === 'dipinjam' => ['Dipinjam', 'status-blue'],
+                                        default => ['Dibatalkan', 'status-gray'],
+                                    };
+                                    $denda = $p->dendaSaatIni();
+                                @endphp
+                                <tr>
+                                    <td class="cell-no">{{ $loop->iteration }}</td>
+                                    <td>
+                                        <p class="font-medium text-gray-800">{{ $p->buku?->judul ?? 'Buku tidak tersedia' }}</p>
+                                        <p class="text-xs font-mono text-gray-400 mt-0.5">{{ $p->kode_peminjaman }}</p>
+                                    </td>
+                                    <td class="text-gray-600">{{ $p->tanggal_pinjam->format('d/m/Y') }}</td>
+                                    <td class="{{ $lewatTempo ? 'text-red-600 font-medium' : 'text-gray-600' }}">
+                                        {{ $p->tanggal_jatuh_tempo?->format('d/m/Y') ?? '-' }}
+                                    </td>
+                                    <td><span class="status {{ $status[1] }}">{{ $status[0] }}</span></td>
+                                    <td>
+                                        @if($denda > 0)
+                                            <span class="font-semibold text-red-600">Rp {{ number_format($denda, 0, ',', '.') }}</span>
+                                            <span class="block text-[11px] text-gray-400 mt-0.5">
+                                                {{ $p->denda_dibayar ? 'Lunas' : ($p->dikembalikan_at ? 'Belum dibayar' : 'Berjalan') }}
+                                            </span>
+                                        @else
+                                            <span class="text-gray-400">-</span>
+                                        @endif
+                                    </td>
+                                </tr>
                             @empty
-                            <tr><td colspan="4" class="p-6 text-center text-gray-500">Siswa ini belum pernah meminjam buku.</td></tr>
+                                <tr>
+                                    <td colspan="6" class="cell-empty">Siswa ini belum pernah meminjam buku.</td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 @endsection

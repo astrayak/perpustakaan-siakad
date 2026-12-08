@@ -56,6 +56,29 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Application Version
+    |--------------------------------------------------------------------------
+    |
+    | Versi aplikasi dipakai oleh halaman pembaruan sistem.
+    |
+    */
+
+    'version' => env('APP_VERSION', '1.0.0'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Super Admin Domain
+    |--------------------------------------------------------------------------
+    |
+    | Super Admin hanya boleh masuk melalui domain ini (halaman login khusus).
+    | Jika kosong, pembatasan domain dinonaktifkan.
+    |
+    */
+
+    'superadmin_domain' => env('SUPERADMIN_DOMAIN', '127.0.0.1:8002'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |
@@ -78,7 +101,7 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'id'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 

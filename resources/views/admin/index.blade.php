@@ -1,58 +1,68 @@
 @extends('layouts.admin')
 
-@section('title', 'Log History Login')
+@section('title', 'Riwayat Login')
 
 @section('content')
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div class="p-6 border-b border-gray-100">
-            <h3 class="text-lg font-bold text-gray-800">Riwayat Login Pengguna</h3>
-            <p class="text-sm text-gray-500">Mencatat semua aktivitas login dari Admin dan Siswa.</p>
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+            <h2 class="text-xl font-extrabold text-gray-900">Riwayat Login</h2>
+            <p class="text-sm text-gray-500 mt-1">Aktivitas login Staff Perpustakaan dan Siswa, terbaru lebih dulu.</p>
         </div>
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-                <thead class="bg-gray-50 border-b border-gray-100">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-gray-100 text-gray-700">
+            <i class="fa-solid fa-users text-[10px]"></i> {{ $logs->total() }} sesi
+        </span>
+    </div>
+
+    <div class="table-shell">
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
                     <tr>
-                        <th class="p-4 text-sm font-semibold text-gray-600">Waktu Login</th>
-                        <th class="p-4 text-sm font-semibold text-gray-600">Nama Pengguna</th>
-                        <th class="p-4 text-sm font-semibold text-gray-600">Role</th>
-                        <th class="p-4 text-sm font-semibold text-gray-600">IP Address</th>
-                        <th class="p-4 text-sm font-semibold text-gray-600">Device / Browser</th>
+                        <th class="cell-no">No</th>
+                        <th>Pengguna</th>
+                        <th>Peran</th>
+                        <th>Waktu Login</th>
+                        <th>Waktu Logout</th>
+                        <th>IP</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($logs as $log)
-                    <tr class="hover:bg-gray-50 border-b border-gray-50 transition-colors">
-                        <td class="p-4 text-sm text-gray-700">
-                            {{ $log->login_at->format('d M Y, H:i:s') }}
-                            <div class="text-xs text-gray-400">{{ $log->login_at->diffForHumans() }}</div>
-                        </td>
-                        <td class="p-4 font-medium text-gray-800 flex items-center gap-3">
-                            <div class="w-8 h-8 {{ $log->role == 'admin' ? 'bg-[#6C5DD3]' : 'bg-[#FFB319]' }} rounded-full flex items-center justify-center text-white font-bold text-sm">
-                                {{ substr($log->name, 0, 1) }}
-                            </div>
-                            {{ $log->name }}
-                        </td>
-                        <td class="p-4">
-                            <span class="px-2 py-1 rounded text-xs font-bold {{ $log->role == 'admin' ? 'bg-indigo-100 text-indigo-800' : 'bg-yellow-100 text-yellow-800' }}">
-                                {{ strtoupper($log->role) }}
-                            </span>
-                        </td>
-                        <td class="p-4 text-sm text-gray-600 font-mono">{{ $log->ip_address ?? '-' }}</td>
-                        <td class="p-4 text-xs text-gray-500 max-w-xs truncate" title="{{ $log->user_agent }}">
-                            {{ $log->user_agent ?? '-' }}
-                        </td>
-                    </tr>
+                        <tr>
+                            <td class="cell-no">{{ $logs->firstItem() + $loop->index }}</td>
+                            <td>
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-7 h-7 rounded-full bg-gray-100 text-gray-600 grid place-items-center text-[11px] font-semibold shrink-0">
+                                        {{ strtoupper(substr($log->name ?? '?', 0, 1)) }}
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="font-medium text-gray-800 truncate">{{ $log->name ?? '-' }}</p>
+                                        <p class="text-[11px] text-gray-400 truncate">{{ $log->user?->email ?? 'Email tidak tersedia' }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-gray-600">{{ \App\Models\User::roleLabel($log->role) }}</td>
+                            <td class="text-gray-600 whitespace-nowrap">{{ $log->login_at?->format('d/m/Y H:i') ?? '-' }}</td>
+                            <td class="text-gray-600 whitespace-nowrap">{{ $log->logout_at?->format('d/m/Y H:i') ?? '-' }}</td>
+                            <td class="text-xs font-mono text-gray-500">{{ $log->ip_address ?? '-' }}</td>
+                            <td>
+                                @if($log->isActive())
+                                    <span class="status status-green">Aktif</span>
+                                @else
+                                    <span class="status status-gray">Tidak aktif</span>
+                                @endif
+                            </td>
+                        </tr>
                     @empty
-                    <tr>
-                        <td colspan="5" class="p-8 text-center text-gray-500">
-                            <i class="fa-solid fa-ghost text-4xl text-gray-300 mb-3"></i>
-                            <p>Belum ada riwayat login.</p>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td colspan="7" class="cell-empty">Belum ada riwayat login.</td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
     </div>
-    <div class="mt-4">{{ $logs->links() }}</div>
+
+    <x-table-pagination :paginator="$logs" label="sesi login" />
 @endsection

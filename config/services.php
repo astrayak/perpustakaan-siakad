@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+    /*
+    | Otak chatbot perpustakaan. API apa pun yang kompatibel dengan
+    | OpenAI chat completions bisa dipakai (Z.ai, OpenAI, Groq, dll).
+    */
+    'chatbot' => [
+        'key' => env('CHATBOT_AI_KEY'),
+        'base_url' => env('CHATBOT_AI_BASE_URL', 'https://api.z.ai/api/paas/v4'),
+        'model' => env('CHATBOT_AI_MODEL', 'glm-4.5-flash'),
+        'timeout' => (int) env('CHATBOT_AI_TIMEOUT', 20),
+        'suhu' => (float) env('CHATBOT_AI_SUHU', 0.4),
+    ],
+
 ];

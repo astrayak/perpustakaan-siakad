@@ -29,7 +29,7 @@
                             <rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/>
                             <rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>
                         </svg>
-                        <span class="menu-tooltip">Dashboard</span>
+                        <span class="menu-tooltip">Dasbor</span>
                     </a>
 
                     <a href="{{ url('/buku') }}" class="menu-item {{ request()->is('buku*') ? 'active' : '' }}">

@@ -15,17 +15,28 @@ Route::middleware('guest')->group(function () {
     Route::get('register', [RegisteredUserController::class, 'create'])
         ->name('register');
 
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    Route::post('register', [RegisteredUserController::class, 'store'])
+        ->middleware('throttle:5,1');
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);
+    Route::post('login', [AuthenticatedSessionController::class, 'store'])
+        ->middleware('throttle:6,1');
+
+    // Pintu masuk khusus Super Admin.
+    Route::get('login/_superadmin', [AuthenticatedSessionController::class, 'createSuperAdmin'])
+        ->name('login.superadmin');
+
+    Route::post('login/_superadmin', [AuthenticatedSessionController::class, 'storeSuperAdmin'])
+        ->middleware('throttle:6,1')
+        ->name('login.superadmin.store');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');
 
     Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:5,1')
         ->name('password.email');
 
     Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
@@ -33,6 +44,14 @@ Route::middleware('guest')->group(function () {
 
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store');
+
+    // Lupa password siswa: ganti password setelah disetujui admin.
+    Route::get('ganti-password', [NewPasswordController::class, 'createSiswa'])
+        ->name('password.siswa');
+
+    Route::post('ganti-password', [NewPasswordController::class, 'storeSiswa'])
+        ->middleware('throttle:6,1')
+        ->name('password.siswa.update');
 });
 
 Route::middleware('auth')->group(function () {

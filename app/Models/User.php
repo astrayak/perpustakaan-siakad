@@ -10,6 +10,12 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    public const ROLE_SUPER_ADMIN = 'super_admin';
+
+    public const ROLE_STAFF = 'staff';
+
+    public const ROLE_SISWA = 'siswa';
+
     protected $fillable = [
         'name', 'email', 'password', 'role',
         'nis', 'kelas', 'tahun_lulus', 'no_hp', 'alamat', 'is_active',
@@ -33,14 +39,41 @@ class User extends Authenticatable
     }
 
     // Helper untuk cek role
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPER_ADMIN;
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->role === self::ROLE_STAFF;
+    }
+
+    /**
+     * Memiliki akses ke panel admin (super admin atau staff perpustakaan).
+     */
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return $this->isSuperAdmin() || $this->isStaff();
     }
 
     public function isSiswa(): bool
     {
-        return $this->role === 'siswa';
+        return $this->role === self::ROLE_SISWA;
     }
-    
+
+    public static function roleLabel(?string $role): string
+    {
+        return match ($role) {
+            self::ROLE_SUPER_ADMIN, 'admin' => __('ui.role_super_admin'),
+            self::ROLE_STAFF => __('ui.role_staff'),
+            self::ROLE_SISWA => __('ui.role_siswa'),
+            default => ucfirst((string) $role),
+        };
+    }
+
+    public function getRoleLabelAttribute(): string
+    {
+        return self::roleLabel($this->role);
+    }
 }
