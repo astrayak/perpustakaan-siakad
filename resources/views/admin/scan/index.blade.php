@@ -42,7 +42,7 @@
     html5QrCode.start({ facingMode: "environment" }, qrConfig, onScanSuccess)
         .catch(err => {
             console.error("Gagal start kamera: ", err);
-            document.getElementById('reader').innerHTML = '<p class="p-4 text-red-500">Kamera gagal dibuka. Pastikan izin diberikan atau gunakan input manual.</p>';
+            document.getElementById('reader').innerHTML = '<p class="p-4 text-red-500">' + @json(__('Kamera gagal dibuka. Pastikan izin diberikan atau gunakan input manual.')) + '</p>';
         });
 
     // Form Manual Submit
@@ -56,7 +56,7 @@
     function prosesQR(token) {
         const resultDiv = document.getElementById('result');
         resultDiv.className = 'mt-6 p-4 rounded-lg bg-gray-100 text-gray-700';
-        resultDiv.innerHTML = 'Memproses...';
+        resultDiv.innerHTML = @json(__('Memproses...'));
         resultDiv.classList.remove('hidden');
 
         fetch("{{ route('admin.scan.proses') }}", {
@@ -79,7 +79,7 @@
         })
         .catch(err => {
             resultDiv.className = 'mt-6 p-4 rounded-lg bg-red-100 text-red-800';
-            resultDiv.innerHTML = 'Terjadi kesalahan sistem.';
+            resultDiv.innerHTML = @json(__('Terjadi kesalahan sistem.'));
         })
         .finally(() => {
             setTimeout(() => { html5QrCode.resume(); }, 3000); // Lanjut kamera setelah 3 detik

@@ -1,5 +1,13 @@
 <?php
 
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\CekStatusSiswa;
+use App\Http\Middleware\KeamananHeader;
+use App\Http\Middleware\PanelUrlDefaults;
+use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\SiswaMiddleware;
+use App\Http\Middleware\SuperAdminMiddleware;
+use App\Http\Middleware\TerjemahkanAntarmuka;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,11 +19,15 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-        ->withMiddleware(function (Middleware $middleware) {
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->web(append: [SetLocale::class, TerjemahkanAntarmuka::class, PanelUrlDefaults::class]);
+        $middleware->append(KeamananHeader::class);
+
         $middleware->alias([
-            'admin' => \App\Http\Middleware\AdminMiddleware::class,
-            'siswa' => \App\Http\Middleware\SiswaMiddleware::class,
-            'cek_status' => \App\Http\Middleware\CekStatusSiswa::class,
+            'admin' => AdminMiddleware::class,
+            'super_admin' => SuperAdminMiddleware::class,
+            'siswa' => SiswaMiddleware::class,
+            'cek_status' => CekStatusSiswa::class,
         ]);
     })
         //

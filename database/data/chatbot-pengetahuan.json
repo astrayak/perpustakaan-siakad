@@ -1,0 +1,120 @@
+{
+    "versi": 1,
+    "entri": [
+        {
+            "topik": "Sapaan",
+            "kata_kunci": ["halo", "hai", "pagi", "siang", "sore", "malam", "assalamualaikum"],
+            "jawaban": "Halo! Saya Pustaka, asisten virtual perpustakaan. Silakan tanya soal jam layanan, cara pinjam, pengembalian, denda, atau koleksi buku."
+        },
+        {
+            "topik": "Jam layanan",
+            "kata_kunci": ["jam", "buka", "tutup", "layanan", "operasional", "istirahat"],
+            "jawaban": "Perpustakaan buka Senin sampai Jumat, pukul 07.30 - 15.30 WITA. Istirahat pukul 12.00 - 13.00 WITA."
+        },
+        {
+            "topik": "Hari libur",
+            "kata_kunci": ["libur", "sabtu", "minggu", "tanggal merah", "nasional"],
+            "jawaban": "Layanan perpustakaan mengikuti hari sekolah, Senin sampai Jumat. Pada hari libur sekolah atau libur nasional, ikuti pengumuman resmi sekolah."
+        },
+        {
+            "topik": "Cara meminjam buku",
+            "kata_kunci": ["cara", "pinjam", "meminjam", "peminjaman", "prosedur"],
+            "jawaban": "Cara meminjam buku:\n1. Buka menu Katalog Buku.\n2. Pilih buku yang stoknya tersedia, lalu tekan Pinjam Buku.\n3. Tunjukkan QR peminjaman ke petugas perpustakaan.\n4. Ambil buku dan kembalikan sebelum jatuh tempo (7 hari)."
+        },
+        {
+            "topik": "Batas jumlah pinjaman",
+            "kata_kunci": ["batas", "maksimal", "berapa buku", "jumlah pinjaman", "sekali pinjam"],
+            "jawaban": "Satu siswa hanya bisa meminjam 1 buku dalam satu waktu. Selesaikan atau batalkan pinjaman yang aktif sebelum meminjam buku lain."
+        },
+        {
+            "topik": "Lama peminjaman",
+            "kata_kunci": ["lama", "durasi", "jatuh tempo", "berapa hari", "tenggat"],
+            "jawaban": "Masa peminjaman adalah 7 hari sejak buku diambil. Tanggal jatuh tempo bisa dilihat di menu Riwayat."
+        },
+        {
+            "topik": "Perpanjangan",
+            "kata_kunci": ["perpanjang", "perpanjangan", "extend", "tambah waktu"],
+            "jawaban": "Perpanjangan belum bisa dilakukan sendiri lewat aplikasi. Silakan hubungi petugas perpustakaan sebelum tanggal jatuh tempo untuk menanyakan kemungkinan perpanjangan."
+        },
+        {
+            "topik": "Cara mengembalikan buku",
+            "kata_kunci": ["kembali", "kembalikan", "pengembalian", "balikin", "serahkan"],
+            "jawaban": "Untuk mengembalikan buku, buka menu Riwayat lalu tekan Kembalikan Buku. Tunjukkan QR pengembalian ke petugas agar buku tercatat kembali."
+        },
+        {
+            "topik": "Denda keterlambatan",
+            "kata_kunci": ["denda", "telat", "terlambat", "sanksi", "bayar"],
+            "jawaban": "Keterlambatan pengembalian dikenakan denda yang dihitung per hari, dengan nominal yang ditetapkan petugas perpustakaan. Total denda bisa dilihat di menu Riwayat, dan pembayaran dilakukan langsung ke petugas."
+        },
+        {
+            "topik": "Lupa password",
+            "kata_kunci": ["lupa", "password", "sandi", "reset", "tidak bisa login"],
+            "jawaban": "Jika lupa password, gunakan tombol Lupa Password di halaman login untuk mengajukan reset ke petugas. Setelah disetujui, password sementara akan diberikan oleh petugas."
+        },
+        {
+            "topik": "Akun dan kartu anggota",
+            "kata_kunci": ["kartu", "anggota", "daftar", "akun", "nis", "registrasi"],
+            "jawaban": "Akun dan kartu anggota dibuatkan oleh petugas perpustakaan. Jika NIS atau data akun Anda belum terdaftar, ajukan ke staff perpustakaan dengan membawa identitas siswa."
+        },
+        {
+            "topik": "QR peminjaman dan pengembalian",
+            "kata_kunci": ["qr", "scan", "barcode", "kode", "pindai"],
+            "jawaban": "QR peminjaman dan pengembalian ada di menu Riwayat. Tunjukkan QR tersebut ke petugas perpustakaan untuk dipindai."
+        },
+        {
+            "topik": "Katalog dan stok buku",
+            "kata_kunci": ["cari", "buku", "katalog", "koleksi", "stok", "tersedia", "judul"],
+            "jawaban": "Seluruh koleksi bisa dilihat di menu Katalog Buku. Gunakan kolom pencarian atau filter kategori, lalu buka detail buku untuk melihat jumlah stok yang tersedia."
+        },
+        {
+            "topik": "Buku digital",
+            "kata_kunci": ["digital", "ebook", "pdf", "online", "baca di hp"],
+            "jawaban": "Sebagian koleksi tersedia dalam bentuk digital. Buka detail buku di Katalog; jika buku tersebut memiliki versi digital, pratinjau bacaannya muncul di halaman detail."
+        },
+        {
+            "topik": "Buku rusak atau hilang",
+            "kata_kunci": ["rusak", "hilang", "sobek", "ganti", "rombak"],
+            "jawaban": "Jika buku pinjaman rusak atau hilang, segera laporkan ke staff perpustakaan. Saya akan teruskan percakapan ini ke staff agar bisa ditangani langsung."
+        },
+        {
+            "topik": "Berita dan pengumuman",
+            "kata_kunci": ["pengumuman", "berita", "info", "informasi", "kabar"],
+            "jawaban": "Berita terbaru dan pengumuman perpustakaan tampil di halaman Home siswa. Silakan buka menu Home untuk melihat informasi terbaru."
+        },
+        {
+            "topik": "Menghubungi staff",
+            "kata_kunci": ["staff", "petugas", "kontak", "hubungi", "admin", "manusia"],
+            "jawaban": "Tulis pertanyaan di menu Bantuan ini. Jika chatbot belum bisa menjawab, pertanyaan otomatis diteruskan ke staff perpustakaan dan jawabannya muncul di percakapan yang sama."
+        },
+        {
+            "topik": "Ucapan terima kasih",
+            "kata_kunci": ["terima kasih", "makasih", "thanks", "terimakasih"],
+            "jawaban": "Sama-sama! Senang bisa membantu. Kalau ada pertanyaan lain soal perpustakaan, tulis saja di sini."
+        },
+        {
+            "topik": "Rekomendasi bacaan",
+            "kata_kunci": ["rekomendasi", "saran buku", "buku bagus", "bacaan", "apa yang dibaca"],
+            "jawaban": "Untuk rekomendasi, sebutkan minat atau genre yang Anda suka, misalnya fiksi, sejarah, sains, atau buku pelajaran. Saya bisa carikan buku yang stoknya sedang tersedia."
+        },
+        {
+            "topik": "Cara mencari buku",
+            "kata_kunci": ["cari buku", "mencari buku", "katalog", "filter kategori", "pencarian"],
+            "jawaban": "Buka menu Katalog Buku. Ketik judul, penulis, atau penerbit pada kolom pencarian, lalu pilih kategori bila perlu. Buku yang stoknya habis tidak ditampilkan untuk peminjaman."
+        },
+        {
+            "topik": "Peraturan perpustakaan",
+            "kata_kunci": ["peraturan", "aturan", "tata tertib", "kewajiban", "wajib"],
+            "jawaban": "Aturan utama: pinjam maksimal 1 buku dalam satu waktu, kembalikan sebelum jatuh tempo 7 hari, jaga kondisi buku, dan bayar denda keterlambatan bila ada. Buku yang rusak atau hilang harus dilaporkan ke petugas."
+        },
+        {
+            "topik": "Lokasi perpustakaan",
+            "kata_kunci": ["lokasi", "alamat", "dimana", "di mana", "ruang", "tempat"],
+            "jawaban": "Perpustakaan berada di lingkungan sekolah. Silakan tanyakan lokasi ruang perpustakaan kepada petugas atau guru di sekolah Anda."
+        },
+        {
+            "topik": "Akun terkunci atau nonaktif",
+            "kata_kunci": ["terkunci", "nonaktif", "tidak aktif", "diblokir", "banned", "tidak bisa masuk"],
+            "jawaban": "Akun dapat nonaktif karena status keanggotaan atau tahun lulus. Hubungi staff perpustakaan dengan membawa identitas siswa untuk pengecekan dan pengaktifan kembali."
+        }
+    ]
+}

@@ -22,7 +22,7 @@ class ScanController extends Controller
             ->with(['user', 'buku'])
             ->first();
 
-        if (!$peminjaman) {
+        if (! $peminjaman) {
             return response()->json([
                 'success' => false,
                 'message' => 'QR Code tidak valid / tidak ditemukan.',
@@ -62,20 +62,20 @@ class ScanController extends Controller
         }
 
         // CASE 2: Kembalikan buku
-                // CASE 2: Kembalikan buku
         if (in_array($peminjaman->status, ['dipinjam', 'terlambat'])) {
-            $jatuhTempo = \Carbon\Carbon::parse($peminjaman->tanggal_jatuh_tempo);
-            $hariIni = now();
-            $denda = 0;
-
-            // FITUR: Denda jika lebih dari 7 hari (jatuh tempo)
-            if ($hariIni->greaterThan($jatuhTempo)) {
-                $hariTerlambat = $jatuhTempo->diffInDays($hariIni);
-                $denda = $hariTerlambat * 1000; // Rp 1.000 / hari
+            if ($peminjaman->dikembalikan_at) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Buku sudah dikembalikan. Selesaikan pembayaran denda terlebih dahulu.',
+                ], 400);
             }
 
+            // Denda memakai tarif harian yang diatur Staff (default Rp 7.000/hari).
+            $denda = $peminjaman->dendaBerjalan();
+
+            // Selama denda belum dibayar, peminjaman belum dianggap selesai.
             $peminjaman->update([
-                'status' => 'dikembalikan',
+                'status' => $denda > 0 ? 'terlambat' : 'dikembalikan',
                 'tanggal_kembali' => now(),
                 'dikembalikan_at' => now(),
                 'denda' => $denda,
@@ -92,11 +92,19 @@ class ScanController extends Controller
                 'ip_address' => $request->ip(),
             ]);
 
+            $pesan = "Buku \"{$peminjaman->buku->judul}\" berhasil dikembalikan.";
+
+            if ($denda > 0) {
+                $pesan .= ' Denda: Rp '.number_format($denda, 0, ',', '.').
+                    '. Peminjaman baru selesai setelah denda dibayar dan dicentang petugas.';
+            } else {
+                $pesan .= ' Tanpa denda.';
+            }
+
             return response()->json([
                 'success' => true,
                 'aksi' => 'kembalikan_buku',
-                'message' => "Buku \"{$peminjaman->buku->judul}\" berhasil dikembalikan." .
-                             ($denda > 0 ? " Denda: Rp " . number_format($denda, 0, ',', '.') : " Tanpa denda."),
+                'message' => $pesan,
                 'data' => $peminjaman,
             ]);
         }

@@ -1,110 +1,129 @@
 @extends('layouts.admin')
 
-@section('title', 'Update Sistem')
+@section('title', 'Perbarui Sistem')
 
 @section('content')
-    <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 max-w-2xl mx-auto mt-10">
-        <div class="text-center mb-8">
-            <div class="w-24 h-24 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                <i class="fa-solid fa-cloud-arrow-down text-5xl text-[#6C5DD3]"></i>
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Perbarui Sistem</h2>
+        <p class="text-sm text-gray-500 mt-1">Pasang pembaruan aplikasi yang sudah disiapkan Super Admin, baik lewat tautan GitHub maupun paket ZIP. Cukup tekan Pasang.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-[#111827] rounded-2xl p-6 text-white">
+            <div class="bg-white/20 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+                <i class="fa-solid fa-code-branch text-xl"></i>
             </div>
-            <h2 class="text-2xl font-bold text-gray-800">Pembaruan Sistem</h2>
-            <p class="text-gray-500 mt-2">Versi saat ini: <span class="font-bold text-gray-800">{{ $currentVersion }}</span></p>
+            <p class="text-white/80 text-sm">Versi terpasang saat ini</p>
+            <h3 class="text-3xl font-bold mt-1">v{{ $currentVersion }}</h3>
         </div>
 
-        <div id="update-status" class="mb-6 text-center text-gray-600 bg-gray-50 p-4 rounded-xl border border-gray-100">
-            Klik tombol di bawah untuk mengecek pembaruan terbaru.
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-gray-100">
+            <h3 class="text-lg font-bold text-gray-800 mb-1">Cara Memperbarui Sistem</h3>
+            @if(auth()->user()->isSuperAdmin())
+                <p class="text-xs text-gray-500 mb-3">Langkah Super Admin saat menyiapkan pembaruan untuk staff.</p>
+                <ol class="space-y-2.5 text-sm text-gray-600">
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gray-100 text-[#111827] text-xs font-bold grid place-items-center shrink-0">1</span>
+                        <span>Buka menu <b>Manajemen Pembaruan</b>, lalu klik <b>Siapkan Pembaruan</b>.</span>
+                    </li>
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gray-100 text-[#111827] text-xs font-bold grid place-items-center shrink-0">2</span>
+                        <span>Isi versi (harus lebih baru dari <b>v{{ $currentVersion }}</b>), judul, dan catatan rilis.</span>
+                    </li>
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gray-100 text-[#111827] text-xs font-bold grid place-items-center shrink-0">3</span>
+                        <span>Isi <b>tautan GitHub</b> repositori aplikasi <u>atau</u> unggah <b>paket update (.zip)</b>, lalu simpan.</span>
+                    </li>
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gray-100 text-[#111827] text-xs font-bold grid place-items-center shrink-0">4</span>
+                        <span>Minta staff membuka <b>Perbarui Sistem</b> dan menekan <b>Pasang</b> saat pembaruan berstatus Tersedia.</span>
+                    </li>
+                </ol>
+                <a href="{{ route('admin.updates.index') }}" class="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-[#111827] hover:underline">
+                    <i class="fa-solid fa-plus"></i> Kelola data update
+                </a>
+            @else
+                <p class="text-xs text-gray-500 mb-3">Langkah staff memasang pembaruan yang sudah disiapkan Super Admin.</p>
+                <ol class="space-y-2.5 text-sm text-gray-600">
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gray-100 text-[#111827] text-xs font-bold grid place-items-center shrink-0">1</span>
+                        <span>Tunggu Super Admin menyiapkan pembaruan. Versi baru muncul di <b>Daftar Pembaruan</b> dengan status <b>Tersedia</b>.</span>
+                    </li>
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gray-100 text-[#111827] text-xs font-bold grid place-items-center shrink-0">2</span>
+                        <span>Pada baris pembaruan tersebut, tekan tombol <b>Pasang</b>, lalu konfirmasi.</span>
+                    </li>
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gray-100 text-[#111827] text-xs font-bold grid place-items-center shrink-0">3</span>
+                        <span>Tunggu proses selesai. Sistem mencadangkan berkas lama, menyalin paket, menjalankan migrasi, dan membersihkan cache secara otomatis.</span>
+                    </li>
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gray-100 text-[#111827] text-xs font-bold grid place-items-center shrink-0">4</span>
+                        <span>Periksa kartu <b>Versi terpasang saat ini</b>, lalu buka halaman utama. Jika ada kendala, hubungi Super Admin.</span>
+                    </li>
+                </ol>
+            @endif
         </div>
+    </div>
 
-        <button id="btn-check" onclick="cekUpdate()" class="w-full bg-[#6C5DD3] hover:bg-[#5a4cb1] text-white font-bold py-3 rounded-xl shadow-lg transition-all flex justify-center items-center gap-2">
-            <i class="fa-solid fa-magnifying-glass"></i> Cek Pembaruan
-        </button>
-
-        <button id="btn-install" onclick="installUpdate()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl shadow-lg transition-all hidden mt-4 flex justify-center items-center gap-2">
-            <i class="fa-solid fa-download"></i> Unduh & Pasang Pembaruan
-        </button>
+    <div class="table-shell mt-6">
+        <div class="p-5 border-b border-gray-100">
+            <h3 class="text-base font-semibold text-gray-800">Daftar Pembaruan</h3>
+        </div>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="cell-no">No</th>
+                        <th>Versi</th>
+                        <th>Judul &amp; Catatan Rilis</th>
+                        <th>Status</th>
+                        <th class="cell-actions">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($updates as $update)
+                        <tr>
+                            <td class="cell-no">{{ $updates->firstItem() + $loop->index }}</td>
+                            <td class="font-semibold text-gray-800">v{{ $update->version }}</td>
+                            <td>
+                                <div class="font-semibold text-gray-800">{{ $update->judul }}</div>
+                                <div class="text-xs text-gray-500 mt-1 whitespace-pre-line">{{ $update->changelog }}</div>
+                                <div class="text-[11px] mt-1 font-semibold {{ $update->hasSource() ? 'text-emerald-600' : 'text-gray-400' }}">
+                                    <i class="fa-solid {{ $update->github_url ? 'fa-github' : ($update->package_path ? 'fa-file-zipper' : 'fa-file-circle-xmark') }} mr-1"></i>
+                                    {{ $update->github_url ? 'Sumber GitHub siap dipasang' : ($update->package_path ? 'Paket ZIP siap dipasang' : 'Tanpa sumber, hanya catatan versi') }}
+                                </div>
+                            </td>
+                            <td>
+                                @if($update->is_applied)
+                                    <span class="status status-green">Terpasang</span>
+                                    <div class="text-xs text-gray-400 mt-1">{{ $update->applied_at?->format('d/m/Y H:i') }}</div>
+                                @elseif(version_compare($update->version, $currentVersion, '>'))
+                                    <span class="status status-amber">Tersedia</span>
+                                @else
+                                    <span class="status status-gray">Lebih lama</span>
+                                @endif
+                            </td>
+                            <td class="cell-actions">
+                                @if(!$update->is_applied && $update->hasSource() && version_compare($update->version, $currentVersion, '>'))
+                                    <form action="{{ route('admin.update.install', $update) }}" method="POST" class="inline" onsubmit="return confirm('Pasang pembaruan v{{ $update->version }} sekarang?');">
+                                        @csrf
+                                        <button type="submit" class="border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                            <i class="fa-solid fa-download mr-1"></i> Pasang
+                                        </button>
+                                    </form>
+                                @else
+                                    <span class="text-gray-400">-</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="cell-empty">Belum ada pembaruan yang tersedia.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection
-
-@push('scripts')
-<script>
-    let updateData = null;
-
-    function cekUpdate() {
-        const btn = document.getElementById('btn-check');
-        const statusDiv = document.getElementById('update-status');
-        
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengecek...';
-        btn.disabled = true;
-
-        // Simulasi delay jaringan
-        setTimeout(() => {
-            fetch("{{ route('admin.update.check') }}")
-                .then(res => res.json())
-                .then(data => {
-                    btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Cek Pembaruan Lagi';
-                    btn.disabled = false;
-
-                    if (data.status === 'available') {
-                        updateData = data.data;
-                        statusDiv.innerHTML = `
-                            <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl text-left">
-                                <p class="font-bold text-yellow-800 mb-1"><i class="fa-solid fa-star"></i> Pembaruan Tersedia (v${data.data.version})</p>
-                                <p class="text-sm text-yellow-700 mb-2">Tanggal Rilis: ${data.data.release_date}</p>
-                                <p class="text-sm text-yellow-700"><b>Catatan Rilis:</b> ${data.data.changelog}</p>
-                            </div>
-                        `;
-                        document.getElementById('btn-install').classList.remove('hidden');
-                    } else {
-                        statusDiv.innerHTML = `<span class="text-green-600 font-bold"><i class="fa-solid fa-check-circle"></i> Aplikasi sudah versi terbaru.</span>`;
-                    }
-                });
-        }, 1000); // delay 1 detik
-    }
-
-    function installUpdate() {
-        if(!updateData) return;
-        
-        // Konfirmasi menggunakan SweetAlert
-        Swal.fire({
-            title: 'Mulai Pembaruan?',
-            text: "Website tidak dapat diakses sementara selama proses update.",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#6C5DD3',
-            cancelButtonColor: '#9ca3af',
-            confirmButtonText: 'Ya, Update Sekarang!',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                // Tampilkan loading
-                Swal.fire({
-                    title: 'Menginstall Update...',
-                    text: 'Mohon tunggu, jangan tutup browser ini.',
-                    allowOutsideClick: false,
-                    didOpen: () => { Swal.showLoading() }
-                });
-
-                fetch("{{ route('admin.update.install') }}", {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: JSON.stringify({ download_url: updateData.download_url })
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if(data.status === 'success') {
-                        Swal.fire('Berhasil!', data.message, 'success').then(() => {
-                            window.location.reload();
-                        });
-                    } else {
-                        Swal.fire('Gagal', 'Terjadi kesalahan saat menginstall update.', 'error');
-                    }
-                });
-            }
-        });
-    }
-</script>
-@endpush

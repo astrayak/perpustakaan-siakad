@@ -4,3 +4,29 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =====================================
+   WARNA DASAR
+   Semua token lama (--color-*) diarahkan ke palet aktif
+   shared-tailwind (sekarang palet 4: slate + mint).
+===================================== */
+:root {
+    --color-base: #ffffff;
+    --color-primary: var(--ds-brand);
+    --color-primary-dark: var(--ds-brand-deep);
+    --color-primary-tint: color-mix(in srgb, var(--ds-brand) 10%, #ffffff);
+    --color-accent: var(--ds-accent);
+    --color-accent-tint: color-mix(in srgb, var(--ds-accent) 14%, #ffffff);
+    --color-secondary: var(--ds-brand);
+    --color-on-primary: var(--ds-ink-on-brand);
+    --color-neutral: var(--ds-ink-muted);
+    --color-canvas: var(--ds-canvas);
+    --color-border: var(--ds-glass-border);
+    --color-heading: var(--ds-ink);
+    --color-body: var(--ds-ink-soft);
+    --color-muted: var(--ds-ink-muted);
+
+    --shadow-shell: 0 18px 40px -24px color-mix(in srgb, var(--ds-brand-deep) 40%, transparent);
+    --shadow-card: 0 4px 16px color-mix(in srgb, var(--ds-brand) 6%, transparent);
+    --shadow-active: 0 10px 24px -14px color-mix(in srgb, var(--ds-brand) 55%, transparent);
+}

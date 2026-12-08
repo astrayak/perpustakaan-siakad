@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Password sulit ditebak: minimal 8 karakter, ada huruf, angka, dan simbol.
+        Password::defaults(fn () => Password::min(8)->letters()->numbers()->symbols());
     }
 }

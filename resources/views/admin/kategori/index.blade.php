@@ -3,65 +3,147 @@
 @section('title', 'Manajemen Kategori')
 
 @section('content')
-    <div class="mb-4 flex justify-end">
-        <!-- Tombol Pemicu Modal -->
-        <button onclick="document.getElementById('modalKategori').classList.remove('hidden')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded shadow">
-            + Tambah Kategori
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h2 class="text-xl font-extrabold text-gray-900">Kategori</h2>
+            <p class="text-sm text-gray-500 mt-1">Tambah dan edit kategori lewat dialog mengambang.</p>
+        </div>
+        <button type="button" data-modal-open="modal-kategori-create"
+                class="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-xl font-semibold shadow-md transition-opacity hover:opacity-90"
+                style="background: #111827;">
+            <i class="fa-solid fa-plus"></i> Tambah Kategori
         </button>
     </div>
 
-    <!-- Tabel Data Kategori (Full Width) -->
-    <div class="bg-white rounded-lg shadow overflow-hidden">
-        <table class="w-full text-left border-collapse">
-            <thead class="bg-gray-100">
-                <tr>
-                    <th class="p-4 border-b text-sm font-semibold text-gray-600">Nama Kategori</th>
-                    <th class="p-4 border-b text-sm font-semibold text-gray-600">Slug</th>
-                    <th class="p-4 border-b text-sm font-semibold text-gray-600 text-center">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($kategoris as $k)
-                <tr class="hover:bg-gray-50">
-                    <td class="p-4 border-b font-medium">{{ $k->nama_kategori }}</td>
-                    <td class="p-4 border-b text-gray-500 text-sm">{{ $k->slug }}</td>
-                    <td class="p-4 border-b text-center">
-                        <form action="{{ route('admin.kategori.destroy', $k->id) }}" method="POST" onsubmit="return confirm('Hapus kategori ini?');">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="text-red-600 hover:text-red-800 hover:underline text-sm font-semibold">Hapus</button>
-                        </form>
-                    </td>
-                </tr>
-                @empty
-                <tr><td colspan="3" class="p-4 text-center text-gray-500">Belum ada kategori.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+    @if($errors->any())
+        <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+            <p class="font-bold mb-1"><i class="fa-solid fa-circle-exclamation mr-1"></i> Periksa kembali data Anda:</p>
+            <ul class="list-disc pl-4 space-y-0.5">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-    <!-- ================= MODAL KATEGORI ================= -->
-    <div id="modalKategori" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative">
-            <!-- Tombol Close (X) -->
-            <button onclick="document.getElementById('modalKategori').classList.add('hidden')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-xl font-bold">&times;</button>
-            
-            <h3 class="text-xl font-bold mb-4 text-gray-800">Tambah Kategori Baru</h3>
-            
-            <form action="{{ route('admin.kategori.store') }}" method="POST">
-                @csrf
-                <div class="mb-4">
-                    <label class="block text-sm mb-1 text-gray-700">Nama Kategori</label>
-                    <input type="text" name="nama_kategori" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
-                </div>
-                <div class="mb-6">
-                    <label class="block text-sm mb-1 text-gray-700">Deskripsi (Opsional)</label>
-                    <textarea name="deskripsi" class="w-full border rounded p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="3"></textarea>
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('modalKategori').classList.add('hidden')" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded">Batal</button>
-                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded">Simpan Kategori</button>
-                </div>
-            </form>
+    {{-- Tabel --}}
+    <div class="table-shell">
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="cell-no">No</th>
+                        <th>Nama Kategori</th>
+                        <th>Slug</th>
+                        <th>Deskripsi</th>
+                        <th class="cell-actions">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($kategoris as $k)
+                        <tr>
+                            <td class="cell-no">{{ $kategoris->firstItem() + $loop->index }}</td>
+                            <td class="font-medium text-gray-800">{{ $k->nama_kategori }}</td>
+                            <td class="text-xs font-mono text-gray-500">{{ $k->slug }}</td>
+                            <td class="text-gray-500">{{ \Illuminate\Support\Str::limit($k->deskripsi, 60) ?: '-' }}</td>
+                            <td class="cell-actions">
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" data-modal-open="modal-kategori-edit-{{ $k->id }}"
+                                            class="icon-btn is-warn" title="Ubah kategori" aria-label="Ubah {{ $k->nama_kategori }}">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    <form action="{{ route('admin.kategori.destroy', $k->id) }}" method="POST" class="inline" onsubmit="return confirm('Hapus kategori ini?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="icon-btn is-danger" title="Hapus kategori" aria-label="Hapus {{ $k->nama_kategori }}">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="cell-empty">Belum ada kategori.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
+
+    <x-table-pagination :paginator="$kategoris" label="kategori" />
+
+    <x-app-modal name="modal-kategori-create" title="Tambah Kategori" width="max-w-xl">
+        <form action="{{ route('admin.kategori.store') }}" method="POST" class="space-y-4">
+            @csrf
+            <input type="hidden" name="_modal" value="modal-kategori-create">
+
+            @if($errors->any() && old('_modal') === 'modal-kategori-create')
+                <div class="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-xs text-red-700">
+                    <ul class="list-disc pl-4 space-y-0.5">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">Nama Kategori</label>
+                <input type="text" name="nama_kategori" value="{{ old('nama_kategori') }}" required
+                       class="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gray-900/10">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">Deskripsi <span class="font-normal text-gray-400">(opsional)</span></label>
+                <input type="text" name="deskripsi" value="{{ old('deskripsi') }}"
+                       class="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gray-900/10">
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1">
+                <button type="button" data-modal-close class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-5 py-2.5 rounded-xl font-semibold">Batal</button>
+                <button type="submit" class="bg-gray-900 hover:bg-gray-800 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md transition-colors">Simpan</button>
+            </div>
+        </form>
+    </x-app-modal>
+
+    @foreach($kategoris as $k)
+        @php $sama = old('id') == $k->id; @endphp
+
+        <x-app-modal name="modal-kategori-edit-{{ $k->id }}" title="Ubah Kategori"
+                     description="{{ $k->nama_kategori }}" width="max-w-xl">
+            <form action="{{ route('admin.kategori.update', $k->id) }}" method="POST" class="space-y-4">
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="id" value="{{ $k->id }}">
+                <input type="hidden" name="_modal" value="modal-kategori-edit-{{ $k->id }}">
+
+                @if($errors->any() && old('_modal') === 'modal-kategori-edit-'.$k->id)
+                    <div class="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-xs text-red-700">
+                        <ul class="list-disc pl-4 space-y-0.5">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Nama Kategori</label>
+                    <input type="text" name="nama_kategori" value="{{ $sama ? old('nama_kategori', $k->nama_kategori) : $k->nama_kategori }}" required
+                           class="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gray-900/10">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Deskripsi</label>
+                    <input type="text" name="deskripsi" value="{{ $sama ? old('deskripsi', $k->deskripsi) : $k->deskripsi }}"
+                           class="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gray-900/10">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" data-modal-close class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-5 py-2.5 rounded-xl font-semibold">Batal</button>
+                    <button type="submit" class="bg-gray-900 hover:bg-gray-800 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md transition-colors">Simpan Perubahan</button>
+                </div>
+            </form>
+        </x-app-modal>
+    @endforeach
 @endsection
